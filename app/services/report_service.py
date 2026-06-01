@@ -37,7 +37,11 @@ class ReportService:
 
     def get_report_file(self, report_id: str) -> Path:
         report = self.get_report(report_id)
-        if report.status != ReportState.COMPLETED or report.file_path is None:
+        if (
+            report.status != ReportState.COMPLETED
+            or report.file_path is None
+            or not report.file_path.is_file()
+        ):
             raise ReportNotReadyError(f"Report '{report_id}' is not ready for download.")
         return report.file_path
 
